@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaStats — Indonesia in Numbers</title>
+<meta name="description" content="An independent guide to Indonesia's national statistics: economy, people, regions and indicators with sources and years.">
+<style>
+:root{
+  --ink:#17352f; --deep:#0b3b39; --teal:#0f766e; --teal-soft:#e3f0ec;
+  --amber:#c96a12; --amber-soft:#fbeed9; --paper:#fbf7ef; --card:#fffdf8;
+  --line:#e3d9c4; --muted:#5c6d67; --red:#b42318; --gold:#a16207;
+  --shadow:0 10px 30px rgba(23,53,47,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f7f1e3 0,var(--paper) 260px);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+a{color:var(--teal)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(15,118,110,.45);outline-offset:2px}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 28px;background:rgba(251,247,239,.96);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;min-width:max-content}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--deep);color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:700}
+.brand strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1}
+.brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+.main-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.main-nav a{padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:650;font-size:15px}
+.main-nav a:hover{background:var(--teal-soft)}
+.main-nav a.active{background:var(--deep);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:18px 28px 36px}
+.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin:2px 0 12px}
+.eyebrow{margin:0 0 6px;color:var(--amber);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.2vw,50px);letter-spacing:-.02em}
+h2{font-size:30px;margin-bottom:8px}
+h3{font-size:21px;margin-bottom:6px}
+.lede{max-width:720px;color:#3d514a;font-size:18px;margin:10px 0 0}
+.snapshot{min-width:250px;background:var(--deep);color:#fff;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.snapshot span{display:block;color:#bfe3da;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.snapshot strong{display:block;font-size:24px;margin:4px 0 2px}
+.snapshot p{margin:0;color:#dcefe9;font-size:14px}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:0 0 14px}
+.kpi-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px 11px;box-shadow:var(--shadow);min-height:104px}
+.kpi-card .label{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.kpi-card .value{font-size:28px;font-weight:850;letter-spacing:-.03em;margin:4px 0 2px;color:var(--deep)}
+.kpi-card .meta{font-size:13px;color:#43564f}
+.kpi-card .meta b{color:var(--teal)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin:0 0 16px}
+.panel-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:12px}
+.panel-head p{color:var(--muted);margin:4px 0 0;max-width:680px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{border:1px solid #c9d8d2;background:#fff;color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;font-size:14px}
+.pill:hover{border-color:var(--teal)}
+.pill.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.pill.amber.active{background:var(--amber);border-color:var(--amber)}
+.chart-wrap{width:100%;overflow:hidden}
+.chart-layout{display:grid;grid-template-columns:1.9fr .9fr;gap:18px;align-items:start}
+.chart-aside{background:var(--teal-soft);border:1px solid #cfe3dc;border-radius:16px;padding:16px}
+.chart-aside .aside-label{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.chart-aside .big{font-size:36px;font-weight:850;color:var(--deep);letter-spacing:-.02em;margin:3px 0}
+.chart-aside p{margin:4px 0;color:#43564f;font-size:15px}
+.wide-two{display:grid;grid-template-columns:1.55fr .75fr;gap:16px;align-items:start}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.chart-note{display:flex;flex-wrap:wrap;gap:8px 18px;color:#43564f;font-size:14px;border-top:1px solid var(--line);padding-top:11px;margin-top:8px}
+.chart-note b{color:var(--deep)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.strip div{background:var(--teal-soft);border:1px solid #cfe3dc;border-radius:16px;padding:13px 15px}
+.strip strong{display:block;font-size:24px;color:var(--deep)}
+.strip span{color:#43564f;font-size:14px}
+.explore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.explore-card{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+.explore-card:hover{border-color:var(--teal);transform:translateY(-1px)}
+.explore-card span{color:var(--amber);font-size:12px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.explore-card strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:23px;margin:5px 0}
+.explore-card p{color:var(--muted);margin:0;font-size:15px}
+.two-col{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
+.readout-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:10px 0}
+.readout{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px}
+.readout span{display:block;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.readout strong{display:block;font-size:24px;color:var(--deep);margin:3px 0 1px}
+.readout small{color:#43564f}
+.slider-row{display:grid;grid-template-columns:150px 1fr 90px;gap:14px;align-items:center;background:var(--amber-soft);border:1px solid #f0d7ae;border-radius:16px;padding:10px 16px}
+.slider-row label{font-weight:800;color:var(--deep)}
+.slider-row output{font-size:26px;font-weight:850;color:var(--amber);text-align:right}
+input[type="range"]{width:100%;accent-color:var(--teal);height:28px}
+.bar-list{display:grid;gap:10px;margin-top:12px}
+.bar-row{display:grid;grid-template-columns:190px 1fr 64px;gap:12px;align-items:center;font-size:15px}
+.bar-track{height:18px;background:#eee5d2;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),#2a9d8f);border-radius:999px}
+.bar-fill.amber{background:linear-gradient(90deg,var(--amber),#e89b3c)}
+.bar-row output{font-weight:800;color:var(--deep);text-align:right}
+.fact-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.fact-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fact-list b{color:var(--deep)}
+.fact-list span{display:block;color:var(--muted);font-size:14px}
+.toolbar{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:12px;margin:14px 0}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.field input,.field select{width:100%;border:1px solid #c9d8d2;border-radius:12px;background:#fff;padding:11px 12px;color:var(--ink)}
+.table-scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:16px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 12px;border-bottom:1px solid #eee3cd;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#f3ead7;color:var(--deep);z-index:1}
+th button{border:0;background:transparent;font-weight:850;color:var(--deep);padding:0}
+td.num,th.num{text-align:right}
+tbody tr:hover{background:#fbf7ef}
+.summary-line{display:flex;flex-wrap:wrap;gap:8px 18px;color:#43564f;margin:10px 0}
+.summary-line b{color:var(--deep)}
+.indicator-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.indicator-card{text-align:left;background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;color:var(--ink);box-shadow:var(--shadow)}
+.indicator-card:hover{border-color:var(--teal)}
+.indicator-card.active{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.16)}
+.indicator-card .cat{color:var(--amber);font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.08em}
+.indicator-card h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;margin:5px 0}
+.indicator-card .big{font-size:29px;font-weight:850;color:var(--deep)}
+.indicator-card p{color:var(--muted);margin:5px 0 0;font-size:14px}
+.delta-up{color:var(--teal);font-weight:800}.delta-down{color:var(--red);font-weight:800}
+.source-table td:first-child{font-weight:800;color:var(--deep)}
+.note-box{background:#fff8ea;border:1px solid #f0d7ae;border-radius:16px;padding:15px 17px;color:#4a3a20}
+footer{max-width:1240px;margin:0 auto;padding:0 28px 34px;color:var(--muted);font-size:14px}
+footer .foot-inner{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:980px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .readout-grid{grid-template-columns:repeat(3,1fr)}
+  .explore-grid,.strip{grid-template-columns:repeat(2,1fr)}
+  .two-col,.chart-layout,.wide-two{grid-template-columns:1fr}
+  .indicator-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .site-header{align-items:flex-start;flex-direction:column;padding:12px 16px;gap:10px}
+  .main-nav{justify-content:flex-start}
+  .main-nav a{padding:7px 10px;font-size:14px}
+  main{padding:18px 16px 28px}
+  .hero{display:block}
+  .snapshot{margin-top:14px;min-width:0}
+  h1{font-size:38px}.lede{font-size:16px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .kpi-card{min-height:108px}.kpi-card .value{font-size:25px}
+  .panel{padding:16px;border-radius:17px}
+  .panel-head{display:block}
+  .controls{margin-top:12px}
+  .readout-grid{grid-template-columns:repeat(2,1fr)}
+  .slider-row{grid-template-columns:1fr;gap:4px}
+  .slider-row output{text-align:left}
+  .bar-row{grid-template-columns:128px 1fr 52px;font-size:14px}
+  .toolbar{grid-template-columns:1fr}
+  .indicator-grid{grid-template-columns:1fr}
+  .strip,.explore-grid{grid-template-columns:1fr}
+  table{font-size:14px;min-width:620px}
+  footer{padding:0 16px 28px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#/overview" aria-label="NusaStats home">
+    <span class="brand-mark" aria-hidden="true">N</span>
+    <span><strong>NusaStats</strong><small>Indonesia in Numbers</small></span>
+  </a>
+  <nav class="main-nav" aria-label="Main sections">
+    <a href="#/overview" data-route="overview">Overview</a>
+    <a href="#/economy" data-route="economy">Economy</a>
+    <a href="#/people" data-route="people">People</a>
+    <a href="#/regions" data-route="regions">Regions</a>
+    <a href="#/indicators" data-route="indicators">Indicators</a>
+    <a href="#/sources" data-route="sources">Sources</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <div class="foot-inner">
+    <span><b>NusaStats</b> is an independent explainer, not an official publication. Figures are rounded from the releases named on each card.</span>
+    <span>Sources: BPS, World Bank, Bank Indonesia · Latest full year shown: 2024</span>
+  </div>
+</footer>
+<script>
+"use strict";
+/*PURE-BEGIN*/
+const YEARS = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+const NATIONAL_POPULATION_2024 = 283.5;
+const INDICATORS = [
+  {id:"gdp-growth",name:"GDP growth",category:"Economy",unit:"% a year",source:"BPS",note:"Real GDP growth at constant prices.",digits:2,suffix:"%",values:[4.88,5.03,5.07,5.17,5.02,-2.07,3.69,5.31,5.05,5.03]},
+  {id:"gdp-per-capita",name:"GDP per capita",category:"Economy",unit:"current US$",source:"World Bank",note:"GDP divided by population, current prices.",digits:0,prefix:"$",values:[3350,3550,3840,3940,4050,3900,4330,4790,4880,4925]},
+  {id:"inflation",name:"Inflation",category:"Economy",unit:"% year on year",source:"BPS",note:"December consumer-price inflation.",digits:2,suffix:"%",values:[3.35,3.02,3.61,3.13,2.72,1.68,1.87,5.51,2.61,1.57]},
+  {id:"reserves",name:"Foreign reserves",category:"Economy",unit:"US$ billion",source:"Bank Indonesia",note:"Official reserve assets at year end.",digits:1,prefix:"$",suffix:"B",values:[105.9,116.4,130.2,120.7,129.2,135.9,144.9,137.2,146.4,155.7]},
+  {id:"population",name:"Population",category:"People",unit:"million people",source:"BPS",note:"Mid-year population estimates; 2020 is the census base.",digits:1,suffix:"M",values:[255.5,258.5,261.9,265.0,268.1,270.2,272.7,275.8,278.7,283.5]},
+  {id:"life-expectancy",name:"Life expectancy",category:"People",unit:"years",source:"World Bank",note:"Life expectancy at birth, total population.",digits:1,years:[2015,2016,2017,2018,2019,2020,2021,2022,2023],values:[71.7,72.0,72.2,72.5,72.7,72.4,72.6,73.2,74.5]},
+  {id:"labor-force",name:"Labor force",category:"People",unit:"million people",source:"BPS",note:"August labor-force survey, rounded.",digits:1,suffix:"M",values:[122.4,125.4,128.1,131.0,133.6,138.2,140.2,143.7,147.7,152.1]},
+  {id:"internet-use",name:"Internet use",category:"People",unit:"% of population",source:"World Bank",note:"Individuals using the internet.",digits:1,suffix:"%",years:[2015,2016,2017,2018,2019,2020,2021,2022,2023],values:[22.1,25.4,32.3,39.9,47.7,53.7,62.1,66.5,69.2]},
+  {id:"poverty",name:"Poverty rate",category:"Society",unit:"% of population",source:"BPS",note:"People below the national poverty line, March.",digits:2,suffix:"%",values:[11.22,10.86,10.64,9.82,9.41,9.78,10.14,9.54,9.36,9.03]},
+  {id:"unemployment",name:"Unemployment",category:"Society",unit:"% of labor force",source:"BPS",note:"Open unemployment rate, August.",digits:2,suffix:"%",values:[6.18,5.61,5.50,5.34,5.23,7.07,6.49,5.86,5.32,4.91]},
+  {id:"hdi",name:"Human Development Index",category:"Society",unit:"index, 0–100",source:"BPS",note:"Composite of health, education and living standards.",digits:2,values:[69.55,70.18,70.81,71.39,71.92,71.94,72.29,72.91,74.39,75.02]},
+  {id:"gini",name:"Gini ratio",category:"Society",unit:"0 = equal",source:"BPS",note:"Income inequality, March; lower is more equal.",digits:3,values:[0.402,0.397,0.393,0.389,0.382,0.381,0.384,0.381,0.388,0.379]},
+  {id:"exports",name:"Exports",category:"Trade & travel",unit:"US$ billion",source:"BPS",note:"Goods exports for the calendar year.",digits:1,prefix:"$",suffix:"B",values:[150.3,144.5,168.8,180.0,167.7,163.3,231.5,291.9,258.8,264.7]},
+  {id:"tourists",name:"Foreign visitors",category:"Trade & travel",unit:"million arrivals",source:"BPS",note:"Foreign tourist arrivals in the calendar year.",digits:1,suffix:"M",values:[10.4,11.5,14.0,15.8,16.1,4.1,1.6,5.9,11.7,13.9]}
+];
+const SECTORS_2024 = [
+  {name:"Manufacturing",share:19.0},{name:"Agriculture, forestry & fishing",share:12.6},
+  {name:"Trade & vehicle repair",share:12.6},{name:"Construction",share:10.1},
+  {name:"Mining & quarrying",share:8.5},{name:"Transport & storage",share:6.4},
+  {name:"Information & communication",share:4.2},{name:"Finance & insurance",share:4.1},
+  {name:"Accommodation & food",share:2.4},{name:"All other sectors",share:20.1}
+];
+const AGE_GROUPS_2024 = [
+  {name:"Ages 0–14",share:23.9},{name:"Ages 15–64",share:69.2},{name:"Ages 65+",share:6.9}
+];
+const PROVINCES = [
+  ["Aceh","Sumatra","Banda Aceh",5.57],["North Sumatra","Sumatra","Medan",15.59],["West Sumatra","Sumatra","Padang",5.84],
+  ["Riau","Sumatra","Pekanbaru",6.64],["Jambi","Sumatra","Jambi",3.72],["South Sumatra","Sumatra","Palembang",8.84],
+  ["Bengkulu","Sumatra","Bengkulu",2.13],["Lampung","Sumatra","Bandar Lampung",9.42],["Bangka Belitung Islands","Sumatra","Pangkal Pinang",1.52],
+  ["Riau Islands","Sumatra","Tanjung Pinang",2.24],["Jakarta","Java","Jakarta",10.68],["West Java","Java","Bandung",50.35],
+  ["Central Java","Java","Semarang",38.28],["Yogyakarta","Java","Yogyakarta",3.76],["East Java","Java","Surabaya",41.81],
+  ["Banten","Java","Serang",12.43],["Bali","Bali & Nusa Tenggara","Denpasar",4.43],["West Nusa Tenggara","Bali & Nusa Tenggara","Mataram",5.65],
+  ["East Nusa Tenggara","Bali & Nusa Tenggara","Kupang",5.66],["West Kalimantan","Kalimantan","Pontianak",5.87],
+  ["Central Kalimantan","Kalimantan","Palangka Raya",2.83],["South Kalimantan","Kalimantan","Banjarbaru",4.27],
+  ["East Kalimantan","Kalimantan","Samarinda",4.05],["North Kalimantan","Kalimantan","Tanjung Selor",0.74],
+  ["North Sulawesi","Sulawesi","Manado",2.69],["Central Sulawesi","Sulawesi","Palu",3.09],["South Sulawesi","Sulawesi","Makassar",9.46],
+  ["Southeast Sulawesi","Sulawesi","Kendari",2.72],["Gorontalo","Sulawesi","Gorontalo",1.22],["West Sulawesi","Sulawesi","Mamuju",1.50],
+  ["Maluku","Maluku & Papua","Ambon",1.92],["North Maluku","Maluku & Papua","Sofifi",1.35],["West Papua","Maluku & Papua","Manokwari",0.57],
+  ["Southwest Papua","Maluku & Papua","Sorong",0.62],["Papua","Maluku & Papua","Jayapura",1.06],
+  ["Central Papua","Maluku & Papua","Nabire",1.43],["Highland Papua","Maluku & Papua","Jayawijaya",1.47],["South Papua","Maluku & Papua","Merauke",0.52]
+].map(function(row){return {name:row[0],region:row[1],capital:row[2],population:row[3]};});
+function indicatorYears(indicator){return indicator.years || YEARS;}
+function valueAtYear(indicator,year){
+  const years = indicatorYears(indicator); let index = 0;
+  for(let i=0;i<years.length;i++){ if(years[i] <= year) index = i; }
+  return {value:indicator.values[index],year:years[index],index:index};
+}
+function deltaAtYear(indicator,year){
+  const current = valueAtYear(indicator,year);
+  if(current.index === 0) return null;
+  return current.value - indicator.values[current.index - 1];
+}
+function formatValue(indicator,value){
+  const digits = indicator.digits == null ? 1 : indicator.digits;
+  const text = Math.abs(Number(value)).toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  return (Number(value) < 0 ? "-" : "") + (indicator.prefix || "") + text + (indicator.suffix || "");
+}
+function formatDelta(indicator,delta){
+  if(delta === null || delta === undefined) return "first year in series";
+  const sign = delta > 0 ? "+" : "";
+  return sign + formatValue(indicator,delta) + " vs prior year";
+}
+function filterIndicators(category,query){
+  const q = String(query || "").trim().toLowerCase();
+  return INDICATORS.filter(function(indicator){
+    const inCategory = category === "All" || indicator.category === category;
+    const inQuery = !q || (indicator.name + " " + indicator.source + " " + indicator.note).toLowerCase().includes(q);
+    return inCategory && inQuery;
+  });
+}
+function provinceShare(population){return population / NATIONAL_POPULATION_2024 * 100;}
+function filterProvinces(query,region){
+  const q = String(query || "").trim().toLowerCase();
+  return PROVINCES.filter(function(province){
+    const inRegion = region === "All regions" || province.region === region;
+    const inQuery = !q || (province.name + " " + province.capital + " " + province.region).toLowerCase().includes(q);
+    return inRegion && inQuery;
+  });
+}
+function sortProvinces(rows,key,direction){
+  const dir = direction === "asc" ? 1 : -1;
+  return rows.slice().sort(function(a,b){
+    if(key === "name") return a.name.localeCompare(b.name) * (direction === "asc" ? 1 : -1);
+    if(key === "share") return (provinceShare(a.population) - provinceShare(b.population)) * dir;
+    return (a.population - b.population) * dir;
+  });
+}
+function regionTotals(){
+  const totals = {};
+  PROVINCES.forEach(function(province){ totals[province.region] = (totals[province.region] || 0) + province.population; });
+  return Object.keys(totals).map(function(region){return {name:region,population:totals[region],share:provinceShare(totals[region])};})
+    .sort(function(a,b){return b.population - a.population;});
+}
+function findIndicator(id){return INDICATORS.find(function(indicator){return indicator.id === id;}) || INDICATORS[0];}
+/*PURE-END*/
+const state = {route:"overview",metric:"gdp-growth",chartType:"line",economyYear:2024,indicatorYear:2024,indicatorCategory:"All",indicatorQuery:"",selectedIndicator:"gdp-growth",provinceQuery:"",provinceRegion:"All regions",provinceSort:"population",provinceDirection:"desc"};
+const app = document.getElementById("app");
+function esc(text){return String(text).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function axisTicks(min,max,count){
+  const ticks=[]; const span=(max-min)||1;
+  for(let i=0;i<=count;i++) ticks.push(min + span*i/count);
+  return ticks;
+}
+function buildChart(indicator,options){
+  const opts = options || {}; const type = opts.type || "line"; const highlightYear = opts.highlightYear;
+  const years = indicatorYears(indicator); const values = indicator.values;
+  const width=760,height=opts.height||300,left=58,right=18,top=24,bottom=42,plotW=width-left-right,plotH=height-top-bottom;
+  const dataMin=Math.min.apply(null,values), dataMax=Math.max.apply(null,values);
+  const span=(dataMax-dataMin)||1;
+  let min,max;
+  if(type==="bar"){ min=Math.min(0,dataMin-span*0.08); max=Math.max(0,dataMax+span*0.12); }
+  else { min=dataMin-span*0.22; max=dataMax+span*0.18; }
+  const x=function(i){return left + (years.length===1 ? plotW/2 : plotW*i/(years.length-1));};
+  const y=function(v){return top + plotH*(max-v)/(max-min);};
+  const ticks=axisTicks(min,max,4);
+  let svg='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(indicator.name)+' chart">';
+  ticks.forEach(function(tick){
+    const yy=y(tick);
+    svg+='<line x1="'+left+'" y1="'+yy.toFixed(1)+'" x2="'+(width-right)+'" y2="'+yy.toFixed(1)+'" stroke="#e7dcc4" stroke-width="1"/>';
+    svg+='<text x="'+(left-8)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="#5c6d67">'+esc(formatValue(indicator,tick))+'</text>';
+  });
+  if(min<0 && max>0) svg+='<line x1="'+left+'" y1="'+y(0).toFixed(1)+'" x2="'+(width-right)+'" y2="'+y(0).toFixed(1)+'" stroke="#8aa39a" stroke-width="1.5"/>';
+  years.forEach(function(year,i){
+    if(i%2===0 || i===years.length-1) svg+='<text x="'+x(i).toFixed(1)+'" y="'+(height-14)+'" text-anchor="middle" font-size="12" fill="#5c6d67">'+year+'</text>';
+  });
+  if(type==="bar"){
+    const band=plotW/years.length; const barW=Math.min(46,band*0.62); const zeroY=y(Math.max(min,Math.min(max,0)));
+    values.forEach(function(value,i){
+      const yy=y(value); const h=Math.abs(zeroY-yy); const topY=Math.min(yy,zeroY);
+      const fill=years[i]===highlightYear ? "#c96a12" : (value<0 ? "#b42318" : "#0f766e");
+      svg+='<rect x="'+(x(i)-barW/2).toFixed(1)+'" y="'+topY.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+Math.max(h,2).toFixed(1)+'" rx="4" fill="'+fill+'"/>';
+      if(years[i]===highlightYear || i===values.length-1) svg+='<text x="'+x(i).toFixed(1)+'" y="'+(topY-6).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#17352f">'+esc(formatValue(indicator,value))+'</text>';
+    });
+  }else{
+    const points=values.map(function(value,i){return x(i).toFixed(1)+","+y(value).toFixed(1);}).join(" ");
+    svg+='<polyline points="'+points+'" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+    values.forEach(function(value,i){
+      const active=years[i]===highlightYear;
+      svg+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(value).toFixed(1)+'" r="'+(active?7:4.5)+'" fill="'+(active?"#c96a12":"#fff")+'" stroke="#0f766e" stroke-width="2.5"/>';
+      if(active || i===values.length-1) svg+='<text x="'+x(i).toFixed(1)+'" y="'+(y(value)-12).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#17352f">'+esc(formatValue(indicator,value))+'</text>';
+    });
+  }
+  svg+='</svg>';
+  return svg;
+}
+function horizontalBars(rows,valueKey,format,amber){
+  const max=Math.max.apply(null,rows.map(function(row){return row[valueKey];}));
+  return '<div class="bar-list">'+rows.map(function(row){
+    const pct=max ? row[valueKey]/max*100 : 0;
+    return '<div class="bar-row"><span>'+esc(row.name)+'</span><span class="bar-track"><span class="bar-fill'+(amber?" amber":"")+'" style="display:block;width:'+pct.toFixed(1)+'%"></span></span><output>'+esc(format(row))+'</output></div>';
+  }).join("")+'</div>';
+}
+function seriesRange(indicator){
+  const years=indicatorYears(indicator); let lo=0,hi=0;
+  indicator.values.forEach(function(value,i){ if(value<indicator.values[lo]) lo=i; if(value>indicator.values[hi]) hi=i; });
+  return {lowValue:indicator.values[lo],lowYear:years[lo],highValue:indicator.values[hi],highYear:years[hi]};
+}
+function chartAside(indicator,year){
+  const current=valueAtYear(indicator,year); const range=seriesRange(indicator);
+  return '<aside class="chart-aside"><span class="aside-label">Value · '+current.year+'</span><div class="big">'+esc(formatValue(indicator,current.value))+'</div>'+
+  '<p>'+esc(formatDelta(indicator,deltaAtYear(indicator,year)))+'</p>'+
+  '<p>Unit: <b>'+esc(indicator.unit)+'</b> · Source: <b>'+esc(indicator.source)+'</b></p>'+
+  '<p>Decade range: <b>'+esc(formatValue(indicator,range.lowValue))+' ('+range.lowYear+')</b> to <b>'+esc(formatValue(indicator,range.highValue))+' ('+range.highYear+')</b></p></aside>';
+}
+function kpiCard(label,value,meta){return '<article class="kpi-card"><div class="label">'+esc(label)+'</div><div class="value">'+esc(value)+'</div><div class="meta">'+meta+'</div></article>';}
+function setActiveNav(){
+  document.querySelectorAll("[data-route]").forEach(function(link){ link.classList.toggle("active",link.getAttribute("data-route")===state.route); });
+}
+function renderOverview(){
+  const metric=findIndicator(state.metric); const latest=valueAtYear(metric,2024);
+  const metrics=["gdp-growth","gdp-per-capita","population","inflation"];
+  app.innerHTML =
+  '<section class="hero"><div><p class="eyebrow">Indonesia · National statistics</p><h1>Indonesia in numbers</h1><p class="lede">The economy, people and provinces of the world’s fourth most populous country — key figures with source and year, charts to explore, tables to search.</p></div>'+
+  '<aside class="snapshot"><span>Latest snapshot</span><strong>2024</strong><p>Population 283.5 million · GDP US$1.40 trillion · 38 provinces</p></aside></section>'+
+  '<section class="kpi-grid" aria-label="Headline indicators">'+
+    kpiCard("Population","283.5M","<b>BPS</b> · mid-2024 estimate")+
+    kpiCard("GDP","$1.40T","<b>World Bank</b> · 2024, current US$")+
+    kpiCard("GDP per capita","$4,925","<b>World Bank</b> · 2024")+
+    kpiCard("GDP growth","5.03%","<b>BPS</b> · 2024, constant prices")+
+    kpiCard("Inflation","1.57%","<b>BPS</b> · Dec 2024, year on year")+
+    kpiCard("Poverty rate","9.03%","<b>BPS</b> · Mar 2024, national line")+
+  '</section>'+
+  '<section class="panel"><div class="panel-head"><div><h2>'+esc(metric.name)+', 2015–2024</h2><p>'+esc(metric.note)+' Source: '+esc(metric.source)+'. Pick a measure, then switch between line and bars.</p></div>'+
+  '<div class="controls" role="group" aria-label="Chart controls">'+metrics.map(function(id){const item=findIndicator(id);return '<button type="button" class="pill'+(state.metric===id?" active":"")+'" data-metric="'+id+'" aria-pressed="'+(state.metric===id)+'">'+esc(item.name)+'</button>';}).join("")+
+  '<button type="button" class="pill amber'+(state.chartType==="line"?" active":"")+'" data-chart-type="line" aria-pressed="'+(state.chartType==="line")+'">Line</button><button type="button" class="pill amber'+(state.chartType==="bar"?" active":"")+'" data-chart-type="bar" aria-pressed="'+(state.chartType==="bar")+'">Bars</button></div></div>'+
+  '<div class="chart-layout"><div class="chart-wrap">'+buildChart(metric,{type:state.chartType,highlightYear:latest.year,height:215})+'</div>'+chartAside(metric,2024)+'</div>'+
+  '<div class="chart-note"><span>Latest: <b>'+esc(formatValue(metric,latest.value))+' in '+latest.year+'</b></span><span>Unit: <b>'+esc(metric.unit)+'</b></span><span>Change: <b>'+esc(formatDelta(metric,deltaAtYear(metric,2024)))+'</b></span></div></section>'+
+  '<section class="strip" aria-label="Country at a glance"><div><strong>38</strong><span>provinces, from Aceh to South Papua</span></div><div><strong>1.89M km²</strong><span>land area across the archipelago</span></div><div><strong>152.1M</strong><span>people in the labor force, Aug 2024 (BPS)</span></div><div><strong>74.5 years</strong><span>life expectancy at birth, 2023 (World Bank)</span></div></section>'+
+  '<section class="explore-grid" aria-label="Explore sections">'+
+    '<a class="explore-card" href="#/economy"><span>Economy</span><strong>Growth &amp; sectors</strong><p>Move the year slider from the 2020 contraction to the 2024 recovery.</p></a>'+
+    '<a class="explore-card" href="#/people"><span>People</span><strong>283.5 million lives</strong><p>Population, age structure, work and life expectancy.</p></a>'+
+    '<a class="explore-card" href="#/regions"><span>Regions</span><strong>38 provinces</strong><p>Search, filter and sort every province by population.</p></a>'+
+    '<a class="explore-card" href="#/indicators"><span>Indicators</span><strong>14 series, 2015–2024</strong><p>Filter by theme and compare any year at a glance.</p></a>'+
+  '</section>';
+  app.querySelectorAll("[data-metric]").forEach(function(button){button.addEventListener("click",function(){state.metric=button.getAttribute("data-metric");renderOverview();});});
+  app.querySelectorAll("[data-chart-type]").forEach(function(button){button.addEventListener("click",function(){state.chartType=button.getAttribute("data-chart-type");renderOverview();});});
+}
+function readoutCard(indicator,year){
+  const current=valueAtYear(indicator,year);
+  return '<div class="readout"><span>'+esc(indicator.name)+'</span><strong>'+esc(formatValue(indicator,current.value))+'</strong><small>'+current.year+' · '+esc(indicator.source)+' · '+esc(formatDelta(indicator,deltaAtYear(indicator,year)))+'</small></div>';
+}
+function renderEconomy(){
+  const year=state.economyYear; const growth=findIndicator("gdp-growth");
+  const ids=["gdp-growth","gdp-per-capita","inflation","exports","reserves"];
+  app.innerHTML =
+  '<section class="hero"><div><p class="eyebrow">Economy</p><h1>Growth, prices &amp; trade</h1><p class="lede">Indonesia grew 5.03% in 2024 (BPS). Move the slider to revisit the pandemic dip — every card and the highlighted bar follow your year.</p></div><aside class="snapshot"><span>Selected year</span><strong>'+year+'</strong><p>Growth '+esc(formatValue(growth,valueAtYear(growth,year).value))+' · Inflation '+esc(formatValue(findIndicator("inflation"),valueAtYear(findIndicator("inflation"),year).value))+'</p></aside></section>'+
+  '<section class="panel"><div class="slider-row"><label for="economy-year">Year</label><input id="economy-year" type="range" min="2015" max="2024" step="1" value="'+year+'"><output id="economy-year-out">'+year+'</output></div>'+
+  '<div class="readout-grid">'+ids.map(function(id){return readoutCard(findIndicator(id),year);}).join("")+'</div>'+
+  '<div class="panel-head"><div><h2>Real GDP growth</h2><p>Annual growth at constant prices (BPS). The orange bar is your selected year.</p></div></div>'+
+  '<div class="chart-layout"><div class="chart-wrap">'+buildChart(growth,{type:"bar",highlightYear:year,height:190})+'</div>'+
+  '<aside class="chart-aside"><span class="aside-label">Growth in '+year+'</span><div class="big">'+esc(formatValue(growth,valueAtYear(growth,year).value))+'</div><p>'+esc(formatDelta(growth,deltaAtYear(growth,year)))+'</p><p>2020: <b>−2.07%</b> — the pandemic contraction</p><p>2022: <b>5.31%</b> — the decade’s fastest year</p></aside></div></section>'+
+  '<section class="two-col"><div class="panel"><h2>What the economy produces</h2><p>Share of GDP by sector, 2024 (BPS, rounded). Manufacturing is the largest single sector; services and trade together outweigh industry.</p>'+horizontalBars(SECTORS_2024,"share",function(row){return row.share.toFixed(1)+"%";},false)+'</div>'+
+  '<div class="panel"><h2>Reading the economy</h2><ul class="fact-list"><li><b>$1.40 trillion GDP (2024).</b><span>World Bank, current US$. GDP per capita was $4,925.</span></li><li><b>Exports $264.7B (2024).</b><span>BPS. Coal, palm oil, nickel products and manufactures lead shipments.</span></li><li><b>Reserves $155.7B.</b><span>Bank Indonesia, end-2024 — a buffer of roughly six months of imports.</span></li><li><b>Unemployment 4.91%.</b><span>BPS, Aug 2024 — the lowest August reading in this series.</span></li></ul></div></section>';
+  const slider=document.getElementById("economy-year");
+  slider.addEventListener("input",function(){state.economyYear=Number(slider.value);renderEconomy();const next=document.getElementById("economy-year");next.focus();});
+}
+function renderPeople(){
+  const population=findIndicator("population"); const life=findIndicator("life-expectancy");
+  app.innerHTML =
+  '<section class="hero"><div><p class="eyebrow">People</p><h1>283.5 million people</h1><p class="lede">Indonesia is the world’s fourth most populous country. Two in three people are of working age, and life expectancy has risen to about 74½ years.</p></div><aside class="snapshot"><span>Population 2024</span><strong>283.5M</strong><p>BPS mid-year estimate · 38 provinces · about 59% urban</p></aside></section>'+
+  '<section class="kpi-grid">'+
+    kpiCard("Population","283.5M","<b>BPS</b> · 2024 estimate")+
+    kpiCard("Life expectancy","74.5 yrs","<b>World Bank</b> · 2023")+
+    kpiCard("Labor force","152.1M","<b>BPS</b> · Aug 2024")+
+    kpiCard("Unemployment","4.91%","<b>BPS</b> · Aug 2024")+
+    kpiCard("Urban share","≈59%","<b>World Bank</b> · 2024")+
+    kpiCard("HDI","75.02","<b>BPS</b> · 2024, scale 0–100")+
+  '</section>'+
+  '<section class="two-col"><div class="panel"><h2>Population growth slows, then steadies</h2><p>Mid-year estimates (BPS). The 2020 census counted 270.2 million people; growth since then averages a little above 1% a year.</p><div class="chart-wrap">'+buildChart(population,{type:"line",highlightYear:2024})+'</div><div class="chart-note"><span>2015: <b>255.5M</b></span><span>2020 census: <b>270.2M</b></span><span>2024: <b>283.5M</b></span></div></div>'+
+  '<div class="panel"><h2>Age structure, 2024</h2><p>Share of population by age group (BPS, rounded). A large working-age share supports growth — and raises the stakes for jobs and skills.</p>'+horizontalBars(AGE_GROUPS_2024,"share",function(row){return row.share.toFixed(1)+"%";},true)+
+  '<ul class="fact-list" style="margin-top:14px"><li><b>Dependency ratio ≈ 44 per 100.</b><span>About 44 children and older people for every 100 working-age adults, derived from the shares above.</span></li><li><b>Fertility ≈ 2.1 births per woman.</b><span>World Bank, 2023 — close to replacement level.</span></li><li><b>Internet use 69.2%.</b><span>World Bank, 2023; national surveys put 2024 penetration higher.</span></li></ul></div></section>'+
+  '<section class="panel"><div class="panel-head"><div><h2>Living longer</h2><p>Life expectancy at birth (World Bank). The 2020–21 dip reflects pandemic mortality; the series ends in 2023, the latest published year.</p></div></div><div class="chart-wrap">'+buildChart(life,{type:"line",highlightYear:2023,height:240})+'</div></section>';
+}
+function renderRegions(){
+  const rows=sortProvinces(filterProvinces(state.provinceQuery,state.provinceRegion),state.provinceSort,state.provinceDirection);
+  const total=rows.reduce(function(sum,row){return sum+row.population;},0);
+  const regions=["All regions"].concat(regionTotals().map(function(row){return row.name;}));
+  const sortLabel={name:"Name",population:"Population",share:"Share"}[state.provinceSort];
+  app.innerHTML =
+  '<section class="hero"><div><p class="eyebrow">Regions</p><h1>38 provinces, one archipelago</h1><p class="lede">Java holds more than half of Indonesia’s people; Papua’s provinces are the least populous. Search a province or capital, filter by island group, and sort the table.</p></div><aside class="snapshot"><span>Showing</span><strong>'+rows.length+' provinces</strong><p>'+total.toFixed(1)+' million people · '+provinceShare(total).toFixed(1)+'% of Indonesia (2024)</p></aside></section>'+
+  '<section class="wide-two"><div class="panel"><div class="panel-head"><div><h2>Provinces ranked</h2><p>Population estimates for 2024 (BPS, rounded). Click a column heading to sort by it.</p></div></div>'+
+  '<div class="toolbar"><div class="field"><label for="province-search">Search province or capital</label><input id="province-search" type="search" placeholder="Try Bandung, Papua, Medan…" value="'+esc(state.provinceQuery)+'"></div>'+
+  '<div class="field"><label for="province-region">Island group</label><select id="province-region">'+regions.map(function(region){return '<option'+(state.provinceRegion===region?" selected":"")+'>'+esc(region)+'</option>';}).join("")+'</select></div>'+
+  '<div class="field"><label for="province-sort">Sort by</label><select id="province-sort"><option value="population"'+(state.provinceSort==="population"?" selected":"")+'>Population</option><option value="name"'+(state.provinceSort==="name"?" selected":"")+'>Name</option><option value="share"'+(state.provinceSort==="share"?" selected":"")+'>Share of Indonesia</option></select></div></div>'+
+  '<div class="controls" style="margin-bottom:10px"><button type="button" class="pill'+(state.provinceDirection==="desc"?" active":"")+'" data-direction="desc">High to low</button><button type="button" class="pill'+(state.provinceDirection==="asc"?" active":"")+'" data-direction="asc">Low to high</button><button type="button" class="pill" id="province-reset">Reset</button></div>'+
+  '<div class="table-scroll" style="max-height:330px"><table><thead><tr><th><button type="button" data-sort="name">Province</button></th><th>Island group</th><th>Capital</th><th class="num"><button type="button" data-sort="population">Population 2024</button></th><th class="num"><button type="button" data-sort="share">Share</button></th></tr></thead><tbody>'+
+  (rows.length ? rows.map(function(row){return '<tr><td><b>'+esc(row.name)+'</b></td><td>'+esc(row.region)+'</td><td>'+esc(row.capital)+'</td><td class="num">'+row.population.toFixed(2)+'M</td><td class="num">'+provinceShare(row.population).toFixed(1)+'%</td></tr>';}).join("") : '<tr><td colspan="5">No province matches that search. Clear the search or pick “All regions”.</td></tr>')+
+  '</tbody></table></div><p class="summary-line"><span>Rows: <b>'+rows.length+' of 38</b></span><span>Filtered total: <b>'+total.toFixed(1)+'M</b></span><span>Sorted by <b>'+esc(sortLabel)+'</b></span></p>'+
+  '<p class="summary-line"><span>Shares use the 283.5M national total; the rounded provincial estimates listed sum to 281.9M, so shares sum to about 99.5%.</span></p></div>'+
+  '<div class="panel"><h2>Population by island group</h2><p>Share of the 283.5 million national total, 2024 (BPS provincial estimates, rounded).</p>'+horizontalBars(regionTotals(),"share",function(row){return row.share.toFixed(1)+"%";},false)+
+  '<ul class="fact-list" style="margin-top:14px"><li><b>West Java: 50.4M (17.8%).</b><span>The most populous province — more people than all of Kalimantan.</span></li><li><b>South Papua: 0.52M.</b><span>The least populous province, created in the 2022 Papua split.</span></li><li><b>Java: 55.5%.</b><span>Six provinces on one island hold over half the nation.</span></li></ul></div></section>';
+  const search=document.getElementById("province-search");
+  search.addEventListener("input",function(){state.provinceQuery=search.value;renderRegions();const next=document.getElementById("province-search");next.focus();next.setSelectionRange(next.value.length,next.value.length);});
+  document.getElementById("province-region").addEventListener("change",function(event){state.provinceRegion=event.target.value;renderRegions();});
+  document.getElementById("province-sort").addEventListener("change",function(event){state.provinceSort=event.target.value;renderRegions();});
+  app.querySelectorAll("[data-direction]").forEach(function(button){button.addEventListener("click",function(){state.provinceDirection=button.getAttribute("data-direction");renderRegions();});});
+  app.querySelectorAll("[data-sort]").forEach(function(button){button.addEventListener("click",function(){const key=button.getAttribute("data-sort");if(state.provinceSort===key){state.provinceDirection=state.provinceDirection==="desc"?"asc":"desc";}else{state.provinceSort=key;state.provinceDirection=key==="name"?"asc":"desc";}renderRegions();});});
+  document.getElementById("province-reset").addEventListener("click",function(){state.provinceQuery="";state.provinceRegion="All regions";state.provinceSort="population";state.provinceDirection="desc";renderRegions();});
+}
+function renderIndicators(){
+  const year=state.indicatorYear; const rows=filterIndicators(state.indicatorCategory,state.indicatorQuery);
+  const selected=findIndicator(state.selectedIndicator); const selectedValue=valueAtYear(selected,year);
+  const categories=["All","Economy","People","Society","Trade & travel"];
+  app.innerHTML =
+  '<section class="hero"><div><p class="eyebrow">Indicators</p><h1>Explore the series</h1><p class="lede">Fourteen headline series from 2015 to 2024. Filter by theme, move the year slider, and select any card to see its full chart.</p></div><aside class="snapshot"><span>Selected year</span><strong>'+year+'</strong><p>'+rows.length+' indicators shown · '+esc(state.indicatorCategory)+'</p></aside></section>'+
+  '<section class="panel"><div class="controls" role="group" aria-label="Indicator categories">'+categories.map(function(category){return '<button type="button" class="pill'+(state.indicatorCategory===category?" active":"")+'" data-category="'+esc(category)+'" aria-pressed="'+(state.indicatorCategory===category)+'">'+esc(category)+'</button>';}).join("")+'</div>'+
+  '<div class="toolbar"><div class="field"><label for="indicator-search">Search indicators</label><input id="indicator-search" type="search" placeholder="Try poverty, exports, BPS…" value="'+esc(state.indicatorQuery)+'"></div>'+
+  '<div class="field"><label for="indicator-year">Year</label><input id="indicator-year" type="range" min="2015" max="2024" step="1" value="'+year+'"></div><div class="field"><label>Showing values for</label><div style="font-size:28px;font-weight:850;color:var(--amber)">'+year+'</div></div></div>'+
+  '<div class="panel-head"><div><h2>'+esc(selected.name)+'</h2><p>'+esc(selected.note)+' Source: '+esc(selected.source)+'. In '+selectedValue.year+' the value was <b>'+esc(formatValue(selected,selectedValue.value))+'</b> ('+esc(formatDelta(selected,deltaAtYear(selected,year)))+').</p></div></div>'+
+  '<div class="chart-layout"><div class="chart-wrap">'+buildChart(selected,{type:"line",highlightYear:selectedValue.year,height:215})+'</div>'+chartAside(selected,year)+'</div>'+
+  '<div class="indicator-grid">'+(rows.length ? rows.map(function(indicator){
+    const current=valueAtYear(indicator,year); const delta=deltaAtYear(indicator,year);
+    const deltaClass=delta===null?"":(delta>=0?"delta-up":"delta-down");
+    return '<button type="button" class="indicator-card'+(state.selectedIndicator===indicator.id?" active":"")+'" data-indicator="'+indicator.id+'" aria-pressed="'+(state.selectedIndicator===indicator.id)+'"><span class="cat">'+esc(indicator.category)+'</span><h3>'+esc(indicator.name)+'</h3><div class="big">'+esc(formatValue(indicator,current.value))+'</div><p>'+current.year+' · '+esc(indicator.source)+' · '+esc(indicator.unit)+'</p><p class="'+deltaClass+'">'+esc(formatDelta(indicator,delta))+'</p></button>';
+  }).join("") : '<p>No indicator matches. Clear the search or choose “All”.</p>')+'</div></section>';
+  app.querySelectorAll("[data-category]").forEach(function(button){button.addEventListener("click",function(){state.indicatorCategory=button.getAttribute("data-category");renderIndicators();});});
+  app.querySelectorAll("[data-indicator]").forEach(function(button){button.addEventListener("click",function(){state.selectedIndicator=button.getAttribute("data-indicator");renderIndicators();});});
+  const search=document.getElementById("indicator-search");
+  search.addEventListener("input",function(){state.indicatorQuery=search.value;renderIndicators();const next=document.getElementById("indicator-search");next.focus();next.setSelectionRange(next.value.length,next.value.length);});
+  const slider=document.getElementById("indicator-year");
+  slider.addEventListener("input",function(){state.indicatorYear=Number(slider.value);renderIndicators();document.getElementById("indicator-year").focus();});
+}
+function renderSources(){
+  app.innerHTML =
+  '<section class="hero"><div><p class="eyebrow">Sources &amp; method</p><h1>Where the numbers come from</h1><p class="lede">Every figure on this site names its source and year. This page explains what each source covers, how the series are defined, and what rounding means.</p></div><aside class="snapshot"><span>Coverage</span><strong>2015–2024</strong><p>Latest full year: 2024 · Life expectancy and internet use end in 2023</p></aside></section>'+
+  '<section class="panel"><h2>Sources</h2><div class="table-scroll"><table class="source-table"><thead><tr><th>Source</th><th>What it provides here</th><th>Reference points</th></tr></thead><tbody>'+
+  '<tr><td>BPS — Statistics Indonesia</td><td>GDP growth, inflation, poverty, unemployment, labor force, exports, visitors, HDI, Gini, population and provincial estimates.</td><td>2024 growth 5.03%; Dec 2024 inflation 1.57%; Mar 2024 poverty 9.03%; Aug 2024 unemployment 4.91%.</td></tr>'+
+  '<tr><td>World Bank — World Development Indicators</td><td>GDP and GDP per capita in current US$, life expectancy, urban share, fertility and internet use.</td><td>2024 GDP $1.40T and $4,925 per capita; 2023 life expectancy 74.5 years.</td></tr>'+
+  '<tr><td>Bank Indonesia</td><td>Official reserve assets at year end.</td><td>End-2024 reserves $155.7B.</td></tr>'+
+  '</tbody></table></div></section>'+
+  '<section class="two-col"><div class="panel"><h2>Definitions in plain words</h2><ul class="fact-list">'+
+  '<li><b>GDP growth</b><span>Change in real GDP at constant prices, so inflation does not inflate the growth rate.</span></li>'+
+  '<li><b>Poverty rate</b><span>Share of people below BPS’s national poverty line, measured each March in this series.</span></li>'+
+  '<li><b>Unemployment</b><span>BPS open unemployment rate from the August labor-force survey.</span></li>'+
+  '<li><b>Inflation</b><span>December consumer prices compared with December a year earlier.</span></li>'+
+  '<li><b>HDI</b><span>BPS Human Development Index on a 0–100 scale, combining health, education and living standards.</span></li></ul></div>'+
+  '<div class="panel"><h2>How to read this site</h2><div class="note-box"><b>Rounded, not invented.</b> Long series are rounded for charts (for example GDP per capita to the nearest $10 in early years), while headline 2024 figures keep their published precision. Where a series ends in 2023, cards say so and the year slider shows the latest published value rather than guessing 2024.</div>'+
+  '<ul class="fact-list" style="margin-top:12px"><li><b>Provincial shares</b><span>Computed against the 283.5M national total; the rounded provincial estimates listed sum to 281.9M (about 99.5%), reflecting rounding in the source tables.</span></li><li><b>Revisions</b><span>BPS and the World Bank revise history when methods change; figures here reflect the releases available for the 2024 reference year.</span></li><li><b>Independence</b><span>NusaStats is an independent explainer. It is not published by BPS, the World Bank or Bank Indonesia.</span></li></ul></div></section>'+
+  '<section class="explore-grid"><a class="explore-card" href="#/overview"><span>Start</span><strong>Overview</strong><p>The six headline figures and the main chart.</p></a><a class="explore-card" href="#/economy"><span>Economy</span><strong>Year by year</strong><p>Slide from 2015 to 2024 and watch the cards change.</p></a><a class="explore-card" href="#/regions"><span>Regions</span><strong>38 provinces</strong><p>Search and sort the full provincial table.</p></a><a class="explore-card" href="#/indicators"><span>Indicators</span><strong>All 14 series</strong><p>Filter, compare and chart every indicator.</p></a></section>';
+}
+function render(){
+  setActiveNav();
+  if(state.route==="economy") renderEconomy();
+  else if(state.route==="people") renderPeople();
+  else if(state.route==="regions") renderRegions();
+  else if(state.route==="indicators") renderIndicators();
+  else if(state.route==="sources") renderSources();
+  else renderOverview();
+}
+function routeFromHash(){
+  const hash=window.location.hash.replace(/^#\/?/,"").split("?")[0];
+  const known=["overview","economy","people","regions","indicators","sources"];
+  state.route=known.includes(hash) ? hash : "overview";
+  render();
+}
+function applyStagingParams(){
+  const params=new URLSearchParams(window.location.search);
+  const view=params.get("view");
+  const known=["overview","economy","people","regions","indicators","sources"];
+  if(view && known.includes(view) && !window.location.hash) state.route=view;
+  const year=Number(params.get("year"));
+  if(year>=2015 && year<=2024){state.economyYear=year;state.indicatorYear=year;}
+  const metric=params.get("metric");
+  if(metric && INDICATORS.some(function(item){return item.id===metric;})) state.metric=metric;
+  const type=params.get("chart");
+  if(type==="bar" || type==="line") state.chartType=type;
+  const indicator=params.get("indicator");
+  if(indicator && INDICATORS.some(function(item){return item.id===indicator;})) state.selectedIndicator=indicator;
+  const category=params.get("category");
+  if(category) state.indicatorCategory=category;
+  const query=params.get("q");
+  if(query){state.provinceQuery=query;state.indicatorQuery=query;}
+  const sort=params.get("sort");
+  if(sort==="name" || sort==="population" || sort==="share") state.provinceSort=sort;
+}
+applyStagingParams();
+if(window.location.hash) routeFromHash(); else render();
+window.addEventListener("hashchange",routeFromHash);
+</script>
+</body>
+</html>
